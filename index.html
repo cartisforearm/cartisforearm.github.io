@@ -576,7 +576,7 @@ $('send').querySelector('button').onclick=async()=>{for(const k of Object.keys(t
   if(talk)try{const r=await talk.sendToClaude(thread?{threadId:thread,text}:{anchor:await talk.anchorFor($('tabs')),text});thread=r.threadId;ok=true}catch(e){no=e&&e.code||'upstream_error';if(no==='reply_limit'||no==='not_found')thread=null}
   if(ok){const now=Date.now();sendSay='Sent to Claude';for(const k of L)if(asks[k])asks[k]={...asks[k],sent:now};asksPaint();for(const k of L)if(asks[k])try{await save('asks/'+k,{...asks[k]})}catch(e){}}
   else if(no==='consent_required')sendSay='Not sent. Press Submit again and allow it to comment.';
-  else{try{await navigator.clipboard.writeText(text);sendSay=no?'Everything is saved. The text is copied too: paste it to Claude.':'Copied. Paste it to Claude.'}catch(e){sendSay='Everything is saved. Tell Claude to look at your list.'}}
+  else{try{await navigator.clipboard.writeText(text);sendSay=no?'Everything is saved. The text is copied too: paste it to Claude.':'Copied. Paste it to Claude.'}catch(e){sendSay=document.documentElement.classList.contains('own')?'Saved in this browser. Press Copy my picks at the top.':'Everything is saved. Tell Claude to look at your list.'}}
   b.disabled=false;sendBar();if(ok)setTimeout(()=>{if(sendSay==='Sent to Claude'){sendSay='';sendBar()}},6000)};
 // the secret penguins: each has its own rate and its own world
 const sec={},SECRET=.025,secList=()=>can.filter(p=>where[p.id]===101),secRate=p=>sec[p.id]?.rate??SECRET/Math.max(1,secList().length),pct=v=>v?+v.toPrecision(2)+'':'0',oneIn=v=>v?'1 in '+Math.round(100/v).toLocaleString('en'):'never';
